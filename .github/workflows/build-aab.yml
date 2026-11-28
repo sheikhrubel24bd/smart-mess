@@ -75,6 +75,20 @@ jobs:
         run: npx --yes esbuild@0.24.2 www/app-plugin.js --bundle --format=iife --outfile=www/app-plugin.bundle.js
       - name: Create Android project
         run: npx cap add android
+      - name: Set Android version code to 2
+        run: |
+          python3 - <<'PY'
+          from pathlib import Path
+          import re
+
+          path = Path("android/app/build.gradle")
+          source = path.read_text()
+          updated, count = re.subn(r"(?m)^(\\s*versionCode\\s+)\\d+\\s*$", r"\\g<1>2", source, count=1)
+          if count != 1:
+              raise SystemExit("Could not find the Android versionCode line in app/build.gradle")
+          path.write_text(updated)
+          print("Android versionCode set to 2")
+          PY
       - name: Disable Android WebView overscroll bounce
         run: |
           python3 - <<'PY'
@@ -93,9 +107,9 @@ jobs:
                   "package ",
                   1
               )
-              package_end = source.find("\n")
-              source = source[:package_end + 1] + "\nimport android.os.Bundle;\nimport android.view.View;\n" + source[package_end + 1:]
-              class_match = re.search(r"public class MainActivity extends BridgeActivity\s*\{", source)
+              package_end = source.find("\\n")
+              source = source[:package_end + 1] + "\\nimport android.os.Bundle;\\nimport android.view.View;\\n" + source[package_end + 1:]
+              class_match = re.search(r"public class MainActivity extends BridgeActivity\\s*\\{", source)
               if not class_match:
                   raise SystemExit("MainActivity class declaration not found")
               method = """
@@ -119,7 +133,7 @@ jobs:
       - name: Generate Android app icons
         run: npx @capacitor/assets generate --android --iconBackgroundColor '#f0fff7'
       - name: Add camera permission
-        run: sed -i 's#<application#<uses-permission android:name="android.permission.CAMERA" />\n    <application#' android/app/src/main/AndroidManifest.xml
+        run: sed -i 's#<application#<uses-permission android:name="android.permission.CAMERA" />\\n    <application#' android/app/src/main/AndroidManifest.xml
       - name: Generate Delete Mess PNG icon
         run: |
           python3 -m pip install --quiet cairosvg
