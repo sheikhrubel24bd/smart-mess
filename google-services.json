@@ -22,6 +22,14 @@
           }
         },
         {
+          "client_id": "1009030541190-qm0a04c7epgmfpmnjnujjjj0qf33j3v8.apps.googleusercontent.com",
+          "client_type": 1,
+          "android_info": {
+            "package_name": "com.smartmess.app",
+            "certificate_hash": "9a1b1e33422d6517bf3d7763cef015f4d7b779b0"
+          }
+        },
+        {
           "client_id": "1009030541190-v6fk7la8o2h3v7dimpb1nthh4ln2cv6r.apps.googleusercontent.com",
           "client_type": 1,
           "android_info": {
