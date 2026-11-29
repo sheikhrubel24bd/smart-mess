@@ -75,6 +75,8 @@ jobs:
         run: npx --yes esbuild@0.24.2 www/app-plugin.js --bundle --format=iife --outfile=www/app-plugin.bundle.js
       - name: Create Android project
         run: npx cap add android
+      - name: Add Firebase Android configuration
+        run: cp google-services.json android/app/google-services.json
       - name: Disable Android WebView overscroll bounce
         run: |
           python3 - <<'PY'
