@@ -92,7 +92,7 @@ jobs:
               raise SystemExit("Android app Gradle file not found")
 
           source = path.read_text()
-          pattern = r"(?m)^(\\s*versionCode\\s*=?\\s*)\\d+(.*)$"
+          pattern = r"(?m)^(\s*versionCode\s*=?\s*)\d+(.*)$"
           updated, count = re.subn(pattern, lambda m: m.group(1) + "4" + m.group(2), source, count=1)
           if count != 1:
               matches = [line.strip() for line in source.splitlines() if "versionCode" in line]
