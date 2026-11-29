@@ -14,11 +14,27 @@
       },
       "oauth_client": [
         {
+          "client_id": "1009030541190-962or3uu6gnl81etgqco8t9nubrup5ok.apps.googleusercontent.com",
+          "client_type": 1,
+          "android_info": {
+            "package_name": "com.smartmess.app",
+            "certificate_hash": "2e2b3095164a4aad6588eb4e6a2d8eb63bcf4ec8"
+          }
+        },
+        {
           "client_id": "1009030541190-fhu613ef19j225hseak7nfba866ldt6c.apps.googleusercontent.com",
           "client_type": 1,
           "android_info": {
             "package_name": "com.smartmess.app",
             "certificate_hash": "17598ec294ead59e59ac4785b7579eebadca4e42"
+          }
+        },
+        {
+          "client_id": "1009030541190-o5cnkhb0kfjqjffmr48brpo7fbeijof4.apps.googleusercontent.com",
+          "client_type": 1,
+          "android_info": {
+            "package_name": "com.smartmess.app",
+            "certificate_hash": "38c20a11dad13afca3eef3f299efc4753ae6b935"
           }
         },
         {
