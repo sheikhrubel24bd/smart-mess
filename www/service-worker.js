@@ -1,4 +1,4 @@
-const CACHE_NAME = 'smart-mess-pwa-v1';
+const CACHE_NAME = 'smart-mess-pwa-v2';
 const APP_SHELL = ['./', './index.html', './manifest.json', './logo.png'];
 
 self.addEventListener('install', event => {
