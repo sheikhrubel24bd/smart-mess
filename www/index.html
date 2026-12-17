@@ -958,79 +958,78 @@ body.app-screen #app .app-content{
 }
 
 
-/* Smart-Mess responsive refinement: phone and compact tablet layouts */
-@media (min-width:700px) and (max-width:899px){
-  body.app-screen #app{max-width:900px}
-  body.app-screen #app .app-content{padding:20px 22px 116px}
+/* TRUE RESPONSIVE LAYOUT — web-app branch only.
+   Grid columns are chosen from the available container width, not device names. */
+body.app-screen #app,
+body.app-screen #app *{box-sizing:border-box}
+body.app-screen #app{width:100%;max-width:1180px}
+body.app-screen #app .app-content{
+  width:100%;
+  min-width:0;
+  padding:clamp(12px,2.4vw,30px) clamp(10px,2.6vw,34px) clamp(104px,12vw,132px);
+}
+body.app-screen #app .grid,
+body.app-screen #app .stats,
+body.app-screen #app .regular-summary{
+  display:grid;
+  grid-template-columns:repeat(auto-fit,minmax(min(100%, 168px),1fr));
+  gap:clamp(9px,1.5vw,16px);
+  width:100%;
+  min-width:0;
+}
+body.app-screen #app .stat,
+body.app-screen #app .card,
+body.app-screen #app .regular-card,
+body.app-screen #app .regular-recent{min-width:0;max-width:100%}
+body.app-screen #app .regular-card{
+  min-height:clamp(104px,15cqw,140px);
+  padding:clamp(10px,2.2cqw,18px);
+}
+body.app-screen #app .regular-card-icon{font-size:clamp(21px,5cqw,30px)}
+body.app-screen #app .regular-card small{font-size:clamp(11px,2.8cqw,14px)}
+body.app-screen #app .regular-card b{font-size:clamp(18px,5.2cqw,27px)}
+body.app-screen #app .regular-section-title{font-size:clamp(16px,4.2cqw,23px)}
+body.app-screen #app .regular-recent{padding:clamp(11px,2.8cqw,18px)}
+body.app-screen #app .regular-recent h2{font-size:clamp(16px,4cqw,21px)}
+body.app-screen #app .regular-expense{gap:clamp(7px,2cqw,12px);min-width:0}
+body.app-screen #app .regular-expense-info{min-width:0}
+body.app-screen #app .regular-expense-info b{font-size:clamp(12px,3.2cqw,16px)}
+body.app-screen #app .regular-expense-info small{font-size:clamp(10px,2.7cqw,13px)}
+body.app-screen #app .regular-expense strong{font-size:clamp(12px,3.2cqw,16px)}
+body.app-screen #app img,
+body.app-screen #app input,
+body.app-screen #app select,
+body.app-screen #app textarea,
+body.app-screen #app button{max-width:100%}
+body.app-screen #app table{width:100%;max-width:100%}
+body.app-screen #app .table-wrap,
+body.app-screen #app .table-responsive{max-width:100%;overflow-x:auto}
+body.app-screen #app .li,
+body.app-screen #app .row{min-width:0;flex-wrap:wrap}
+body.app-screen #app .li .t,
+body.app-screen #app .regular-expense-info,
+body.app-screen #app th,
+body.app-screen #app td{overflow-wrap:anywhere;min-width:0}
+body.app-screen nav{
+  width:calc(100% - clamp(16px,4vw,48px));
+  max-width:1120px;
+}
+body.app-screen nav button{min-width:0;flex:1 1 0}
+body.app-screen nav button .nav-label{
+  font-size:clamp(8px,2.5vw,12px);
+  white-space:normal;
+  overflow-wrap:anywhere;
+}
+@media (max-width:360px){
   body.app-screen #app .grid,
   body.app-screen #app .stats,
   body.app-screen #app .regular-summary{
-    grid-template-columns:repeat(2,minmax(0,1fr));
-    gap:12px;
+    grid-template-columns:minmax(0,1fr);
   }
-  body.app-screen #app .stat,
-  body.app-screen #app .card{min-width:0}
-  body.app-screen #app .stat h3{font-size:clamp(16px,2.4vw,21px)}
-  body.app-screen #app .stat .amt{font-size:clamp(24px,4vw,34px)}
-  body.app-screen #app .li{gap:10px}
-  body.app-screen #app .li .t{font-size:clamp(14px,1.9vw,17px)}
-}
-/* Tablet and narrow desktop: keep dashboard cards in two readable columns. */
-@media (min-width:900px) and (max-width:1199px){
-  body.app-screen #app .grid,
-  body.app-screen #app .stats,
-  body.app-screen #app .regular-summary{
-    grid-template-columns:repeat(2,minmax(0,1fr));
-    gap:14px;
-  }
-}
-/* Match the native app's readable dashboard scale on phones and compact tablets.
-   These rules affect the web-app branch only. */
-@media (max-width:899px){
-  body.app-screen #app .app-content{padding:18px 16px 116px}
-  body.app-screen #app .regular-section-title{font-size:22px;line-height:1.35}
-  body.app-screen #app .regular-summary-head{gap:12px;margin:12px 0 16px}
-  body.app-screen #app .regular-personal-card{
-    max-width:220px;padding:11px 13px;border-radius:14px;gap:5px
-  }
-  body.app-screen #app .regular-personal-name{font-size:14px}
-  body.app-screen #app .regular-personal-role,
-  body.app-screen #app .regular-personal-status{font-size:12px}
-  body.app-screen #app .regular-personal-amount{font-size:20px}
-  body.app-screen #app .regular-summary{gap:12px}
-  body.app-screen #app .regular-card{
-    min-height:128px;padding:16px 15px;border-radius:17px;gap:7px
-  }
-  body.app-screen #app .regular-card-icon{font-size:30px}
-  body.app-screen #app .regular-card small{font-size:14px;line-height:1.45}
-  body.app-screen #app .regular-card b{font-size:26px;line-height:1.3}
-  body.app-screen #app .regular-recent{padding:17px;margin-top:8px;border-radius:17px}
-  body.app-screen #app .regular-recent h2{font-size:21px;margin-bottom:11px}
-  body.app-screen #app .regular-expense{gap:12px;padding:13px 11px}
-  body.app-screen #app .regular-expense-icon{font-size:26px;flex-basis:32px}
-  body.app-screen #app .regular-expense-info b{font-size:16px}
-  body.app-screen #app .regular-expense-info small{font-size:13px;line-height:1.45}
-  body.app-screen #app .regular-expense strong{font-size:16px}
-}
-/* Wide desktop only: expand dashboard grids to four columns. */
-@media (min-width:1200px){
-  body.app-screen #app .grid,
-  body.app-screen #app .regular-summary{
-    grid-template-columns:repeat(4,minmax(0,1fr));
-  }
-}
-@media (max-width:699px){
-  body.app-screen #app .app-content{padding:14px 12px 108px}
-  body.app-screen #app .grid,
-  body.app-screen #app .stats{grid-template-columns:repeat(2,minmax(0,1fr))}
-  body.app-screen #app .regular-summary{grid-template-columns:repeat(2,minmax(0,1fr))}
-  body.app-screen #app .stat .amt{font-size:clamp(25px,7vw,34px)}
-  body.app-screen #app .card{padding:13px}
 }
 @media (min-width:1200px){
-  body.app-screen #app .app-content{padding-left:40px;padding-right:40px}
+  body.app-screen #app .app-content{padding-left:clamp(30px,3vw,40px);padding-right:clamp(30px,3vw,40px)}
 }
-
 </style>
 </head>
 <body>
