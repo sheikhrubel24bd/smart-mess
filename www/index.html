@@ -956,6 +956,41 @@ body.app-screen #app .app-content{
   line-height:1.25;
   white-space:nowrap;
 }
+
+
+/* Smart-Mess responsive refinement: phone and compact tablet layouts */
+@media (min-width:700px) and (max-width:899px){
+  body.app-screen #app{max-width:900px}
+  body.app-screen #app .app-content{padding:20px 22px 116px}
+  body.app-screen #app .grid,
+  body.app-screen #app .stats,
+  body.app-screen #app .regular-summary{
+    grid-template-columns:repeat(2,minmax(0,1fr));
+    gap:12px;
+  }
+  body.app-screen #app .stat,
+  body.app-screen #app .card{min-width:0}
+  body.app-screen #app .stat h3{font-size:clamp(16px,2.4vw,21px)}
+  body.app-screen #app .stat .amt{font-size:clamp(24px,4vw,34px)}
+  body.app-screen #app .li{gap:10px}
+  body.app-screen #app .li .t{font-size:clamp(14px,1.9vw,17px)}
+}
+@media (min-width:900px) and (max-width:1023px){
+  body.app-screen #app .grid,
+  body.app-screen #app .regular-summary{grid-template-columns:repeat(3,minmax(0,1fr))}
+}
+@media (max-width:699px){
+  body.app-screen #app .app-content{padding:14px 12px 108px}
+  body.app-screen #app .grid,
+  body.app-screen #app .stats{grid-template-columns:repeat(2,minmax(0,1fr))}
+  body.app-screen #app .regular-summary{grid-template-columns:repeat(2,minmax(0,1fr))}
+  body.app-screen #app .stat .amt{font-size:clamp(25px,7vw,34px)}
+  body.app-screen #app .card{padding:13px}
+}
+@media (min-width:1200px){
+  body.app-screen #app .app-content{padding-left:40px;padding-right:40px}
+}
+
 </style>
 </head>
 <body>
