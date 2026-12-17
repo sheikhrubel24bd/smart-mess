@@ -1433,21 +1433,31 @@ async function googleAuthAction(){
   },500);
 
   try{
-    const GoogleSignIn=window.SmartMessGoogleSignIn;
-    if(!GoogleSignIn)throw new Error('GOOGLE_PLUGIN_UNAVAILABLE');
+    // Browser web app: use Firebase's web OAuth popup.
+    // Android app: keep the existing native Google Sign-In plugin.
+    const isNative=!!(window.Capacitor && window.Capacitor.isNativePlatform && window.Capacitor.isNativePlatform());
 
-    if(!googleSignInReady){
-      await GoogleSignIn.initialize({
-        clientId:'1009030541190-olne73hiklegje74gmq9uet78n7c1gkm.apps.googleusercontent.com'
-      });
-      googleSignInReady=true;
+    if(!isNative){
+      const provider=new firebase.auth.GoogleAuthProvider();
+      provider.setCustomParameters({prompt:'select_account'});
+      await auth.signInWithPopup(provider);
+    }else{
+      const GoogleSignIn=window.SmartMessGoogleSignIn;
+      if(!GoogleSignIn)throw new Error('GOOGLE_PLUGIN_UNAVAILABLE');
+
+      if(!googleSignInReady){
+        await GoogleSignIn.initialize({
+          clientId:'1009030541190-olne73hiklegje74gmq9uet78n7c1gkm.apps.googleusercontent.com'
+        });
+        googleSignInReady=true;
+      }
+
+      const result=await GoogleSignIn.signIn();
+      if(!result?.idToken)throw new Error('GOOGLE_ID_TOKEN_MISSING');
+
+      const credential=firebase.auth.GoogleAuthProvider.credential(result.idToken);
+      await auth.signInWithCredential(credential);
     }
-
-    const result=await GoogleSignIn.signIn();
-    if(!result?.idToken)throw new Error('GOOGLE_ID_TOKEN_MISSING');
-
-    const credential=firebase.auth.GoogleAuthProvider.credential(result.idToken);
-    await auth.signInWithCredential(credential);
     // Existing auth observer and after() handle profile creation and routing.
   }catch(e){
     console.error('GOOGLE AUTH ERROR:',e);
@@ -1456,10 +1466,12 @@ async function googleAuthAction(){
       say(T('Google ত্রুটি: '+(detail||'কারণ জানা যায়নি'),'Google error: '+(detail||'No error details available')));
     }else if(e.code==='auth/account-exists-with-different-credential'){
       say(T('এই ইমেইলে আগে অন্য পদ্ধতিতে একাউন্ট করা হয়েছে। ইমেইল ও পাসওয়ার্ড দিয়ে লগইন করুন।','An account already exists with this email using another sign-in method. Please log in with email and password.'));
-    }else if(e.message==='GOOGLE_PLUGIN_UNAVAILABLE'){
-      say(T('Google লগইন প্রস্তুত নয়। অ্যাপটি আপডেট করুন।','Google sign-in is unavailable. Please update the app.'));
+    }else if(e.code==='auth/popup-blocked'){
+      say(T('ব্রাউজার পপআপ আটকে দিয়েছে। পপআপ অনুমতি দিয়ে আবার চেষ্টা করুন।','The browser blocked the sign-in popup. Allow popups and try again.'));
     }else{
-      say(T('Google দিয়ে লগইন করা যায়নি। আবার চেষ্টা করুন।','Could not sign in with Google. Please try again.'));
+      const detail=[e.code,e.message].filter(Boolean).join(' | ').slice(0,140);
+      console.error('GOOGLE AUTH DETAIL:',detail);
+      say(T('Google দিয়ে লগইন করা যায়নি: '+(detail||'আবার চেষ্টা করুন'),'Google sign-in failed: '+(detail||'Please try again')));
     }
   }finally{
     clearTimeout(loadingTimer);
