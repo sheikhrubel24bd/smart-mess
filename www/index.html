@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta name="theme-color" content="#16794f">
+<meta name="theme-color" content="#16794f"><meta name="color-scheme" content="light">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
@@ -156,7 +156,7 @@ box-sizing:border-box;padding-top:var(--safe-area-inset-top, env(safe-area-inset
 @media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#121a16;--card:#1b2620;--ink:#e8f0ea;--mut:#92a89b;--pri:#3dbd85;--pri2:#1f3a2e;--on:#0b1a12;--bad:#ff7b7b;--bad2:#3b2222;--bd:#2b3a32}}
 :root[data-theme="dark"]{--bg:#121a16;--card:#1b2620;--ink:#e8f0ea;--mut:#92a89b;--pri:#3dbd85;--pri2:#1f3a2e;--on:#0b1a12;--bad:#ff7b7b;--bad2:#3b2222;--bd:#2b3a32}
 *{box-sizing:border-box}
-html{scroll-padding-top:var(--safe-area-inset-top, env(safe-area-inset-top, 0px))}
+html{background:#16794f;scroll-padding-top:var(--safe-area-inset-top, env(safe-area-inset-top, 0px))}
 body{margin:0;background:var(--bg);color:var(--ink);font-family:"Noto Sans Bengali","Hind Siliguri","Kalpurush",system-ui,sans-serif;font-size:16px;line-height:1.5;-webkit-tap-highlight-color:transparent}
 #app{max-width:480px;margin:0 auto;padding:16px 14px 112px}
 .top.app-topbar{
@@ -1005,7 +1005,7 @@ const db = firebase.firestore();
 </script>
 <script>
 
-let L='bn';
+let L=(()=>{try{return localStorage.getItem('smartMessLanguage')==='en'?'en':'bn'}catch(_){return 'bn'}})();
 const T=(b,e)=>L=='bn'?b:e;
 const BN='০১২৩৪৫৬৭৮৯';
 const bn=n=>L=='bn'?String(n).replace(/\d/g,d=>BN[d]):String(n);
@@ -1237,7 +1237,7 @@ function go(t){
   (document.querySelector('.app-content') ? document.querySelector('.app-content').scrollTo(0,0) : window.scrollTo(0,0));
 }
 
-function tl(){L=L=='bn'?'en':'bn';render()}
+function tl(){L=L==='bn'?'en':'bn';try{localStorage.setItem('smartMessLanguage',L)}catch(_){}document.documentElement.lang=L;render()}
 
 function to(s){
   if(S.screen==s)return;
